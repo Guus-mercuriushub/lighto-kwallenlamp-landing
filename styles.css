@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; }
 .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
 .display {
   margin: 0; font-weight: 700; letter-spacing: -.03em; line-height: 1;
-  font-size: clamp(42px, 6.6vw, 96px);
+  font-size: clamp(42px, 5.8vw, 84px);
 }
 .display--sm { font-size: clamp(38px, 5.4vw, 76px); }
 .glow {
@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; }
 }
 .seq__copy {
   position: absolute; left: var(--gutter); top: 50%; transform: translateY(-50%);
-  width: min(560px, 46vw); margin-left: max(0px, calc((100vw - var(--wrap)) / 2));
+  width: min(620px, 48vw); margin-left: max(0px, calc((100vw - var(--wrap)) / 2));
 }
 .seq__copy--2, .seq__copy--3, .seq__copy--4 { opacity: 0; visibility: hidden; }
 .seq__copy .lead { margin-top: 22px; }
@@ -165,7 +165,7 @@ button { font: inherit; color: inherit; }
 .is-static .seq__fallback { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 @media (max-width: 767px) {
   .seq__stage { height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
-  .is-static .seq__fallback { position: relative; inset: auto; height: 62svh; object-position: 69% 50%; margin-top: 56px; }
+  .is-static .seq__fallback { position: relative; inset: auto; height: 62svh; object-position: 69% 50%; margin-top: 56px; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
   .seq__vignette { background: linear-gradient(0deg, var(--night) 34%, rgba(7, 10, 28, .2) 55%, transparent 70%); }
   .seq__copy { position: relative; top: auto; transform: none !important; width: auto; margin: -110px 0 0; padding: 0 var(--gutter) 40px; z-index: 2; }
   .seq__copy .lead { margin-top: 14px; }
@@ -213,27 +213,23 @@ button { font: inherit; color: inherit; }
 }
 @keyframes caustic { to { transform: scale(1.12) rotate(8deg); } }
 .tank__pool { position: absolute; left: 50%; bottom: 6%; width: 70%; height: 60px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tint) 70%, transparent), transparent); filter: blur(8px); transition: background .6s; }
-.tank__lamp { position: relative; height: 92%; aspect-ratio: 968 / 3000; }
-.tank__lamp img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); }
+.tank__lamp { --lh: min(580px, 72vh); position: relative; height: var(--lh); width: calc(var(--lh) * .3228); }
+.tank__lamp img { width: 100%; height: 100%; max-width: none; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); }
 /* Kleur over het water van de echte productfoto leggen */
-.tank__tint, .tank__water { position: absolute; left: 11%; right: 11%; top: 8.4%; height: 63%; border-radius: 3px; }
+.tank__tint, .tank__water { position: absolute; left: 4%; right: 3.5%; top: 6.6%; height: 65.6%; border-radius: 2px 2px 6px 6px; }
 .tank__tint { background: var(--tint); mix-blend-mode: color; transition: background .6s; }
 .tank__tint::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--tint) 60%, transparent), transparent 60%); mix-blend-mode: screen; }
 .tank__water { overflow: hidden; }
-.jelly { position: absolute; width: 38%; overflow: visible; }
-.jelly__bell { fill: color-mix(in srgb, var(--tint) 35%, #fff); opacity: .75; filter: drop-shadow(0 0 6px var(--tint)); transition: fill .6s; }
-.jelly__tent { fill: none; stroke: color-mix(in srgb, var(--tint) 40%, #fff); stroke-width: 1.4; opacity: .55; stroke-linecap: round; }
-.jelly--a { left: 18%; animation: drift-a 11s ease-in-out infinite; }
-.jelly--b { left: 46%; width: 30%; animation: drift-b 13s ease-in-out infinite; }
-.jelly .jelly__bell { transform-origin: 50% 25%; animation: pulse 2.2s ease-in-out infinite; }
-@keyframes drift-a { 0%, 100% { top: 58%; transform: rotate(-6deg); } 50% { top: 6%; transform: rotate(8deg); } }
-@keyframes drift-b { 0%, 100% { top: 12%; transform: rotate(6deg); } 50% { top: 52%; transform: rotate(-8deg); } }
-@keyframes pulse { 50% { transform: scale(1.08, .9); } }
+.tank__tint { opacity: .95; }
+.tank__water::before { content: ""; position: absolute; inset: 0; background: var(--tint); mix-blend-mode: multiply; opacity: .55; transition: background .6s; }
+.tank__shine { position: absolute; inset: -20% 0; background: linear-gradient(180deg, transparent 30%, rgba(255, 255, 255, .25) 50%, transparent 70%); animation: shine 6s ease-in-out infinite; mix-blend-mode: soft-light; }
+@keyframes shine { 0% { transform: translateY(40%); } 100% { transform: translateY(-40%); } }
 .bubble { position: absolute; bottom: -6px; left: var(--x); width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, .7); animation: rise var(--d) linear infinite; animation-delay: var(--dl); }
 @keyframes rise { to { transform: translateY(-600px); opacity: 0; } }
 @media (max-width: 860px) {
   .colors { grid-template-columns: 1fr; }
   .tank { height: 480px; order: -1; }
+  .tank__lamp { --lh: 440px; }
   .swatches { gap: 8px; }
 }
 
