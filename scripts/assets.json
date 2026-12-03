@@ -1,0 +1,14 @@
+{
+  "images": {
+    "cutout": "https://www.meerdanlicht.nl/media/catalog/product/J/e/Jellyfish_Lamp_W_1.png",
+    "detail-top": "https://www.meerdanlicht.nl/media/catalog/product/J/e/Jellyfish_Lamp_W_3.jpg",
+    "detail-base": "https://www.meerdanlicht.nl/media/catalog/product/J/e/Jellyfish_Lamp_W_2.jpg",
+    "room-desk": "https://www.meerdanlicht.nl/media/catalog/product/J/e/Jellyfish_Lamp_LS_1.jpg",
+    "room-kids": "https://www.meerdanlicht.nl/media/catalog/product/J/e/Jellyfish_Lamp_LS_2.jpg",
+    "room-glow": "https://www.meerdanlicht.nl/media/catalog/product/J/e/Jellyfish_Lamp_LS_4.jpg",
+    "hero-start": "https://d8j0ntlcm91z4.cloudfront.net/user_3GAabZTSn39CfRhhb7tqdkV56nl/hf_20261203_141113_2c10ec3f-da13-48af-8c19-29ca42834cda.png",
+    "hero-end": "https://d8j0ntlcm91z4.cloudfront.net/user_3GAabZTSn39CfRhhb7tqdkV56nl/hf_20261203_141204_daeb2b48-5317-4d0b-90a6-09dca0aee497.png"
+  },
+  "video": "https://d8j0ntlcm91z4.cloudfront.net/user_3GAabZTSn39CfRhhb7tqdkV56nl/hf_20261203_141310_711efa56-ba95-45bd-b639-821067ea4eec.mp4",
+  "fps": 24
+}
